@@ -560,7 +560,7 @@ export class PhotoWall {
         }
         if (wide) {
           this._camRight.setFromMatrixColumn(camera.matrixWorld, 0);
-          targetPos.addScaledVector(this._camRight, item.focusSide * 0.46 * (1 - morph) * focusDist * tanHalfFov * camera.aspect);
+          targetPos.addScaledVector(this._camRight, item.focusSide * 0.46 * (1 - morph) * focusDist * tanHalfFov * Math.min(camera.aspect, 2));
         }
         if (!item.isFocused) {
           item.flipStyle = this._nextFocusStyle();

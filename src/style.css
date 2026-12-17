@@ -2311,3 +2311,8 @@ body.show-playing .show-exit {
 }
 
 .arrange-fw[aria-pressed="true"]:hover:not(:disabled) { color: #1a1208; }
+
+/* 大尺寸触摸屏（车机等）：底部菜单整体放大，方便远距离点按 */
+@media (min-width: 1200px) and (pointer: coarse) {
+  .toolbar { zoom: 1.5; }
+}

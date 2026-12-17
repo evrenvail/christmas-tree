@@ -141,8 +141,8 @@ export const QUALITY_PRESETS = {
     label: '精细',
     scaleDesktop: 0.56,
     scaleMobile: 0.35,
-    maxDpr: 1.5,
-    maxDim: 1920,
+    maxDpr: 2,
+    maxDim: 2560, // 大屏（车机、2K/4K）上「精细」要真的清晰
     sizeBoost: 1.04,
   },
 };

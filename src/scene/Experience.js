@@ -821,11 +821,13 @@ export class Experience {
     const cssH = Math.max(1, this.canvas.clientHeight || window.innerHeight);
 
     const preset = QUALITY_PRESETS[this.quality] || QUALITY_PRESETS.medium;
-    let dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? Math.min(1.2, preset.maxDpr) : preset.maxDpr);
-    let maxDim = this.mobile ? 960 : preset.maxDim;
+    // 大尺寸触摸屏（车机、平板横屏）按桌面分辨率渲染，否则被手机的 960px 上限拉糊
+    const phone = this.mobile && Math.max(cssW, cssH) < 1200;
+    let dpr = Math.min(window.devicePixelRatio || 1, phone ? Math.min(1.2, preset.maxDpr) : preset.maxDpr);
+    let maxDim = phone ? 960 : preset.maxDim;
     if (this.gesturePerformanceMode) {
-      dpr = Math.min(dpr, this.mobile ? 0.95 : 1.15);
-      maxDim = Math.min(maxDim, this.mobile ? 760 : 1280);
+      dpr = Math.min(dpr, phone ? 0.95 : 1.15);
+      maxDim = Math.min(maxDim, phone ? 760 : 1280);
     }
 
     let w = Math.max(1, Math.round(cssW * dpr));
