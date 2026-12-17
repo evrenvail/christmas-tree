@@ -100,6 +100,7 @@ export class Experience {
       Math.min(window.innerWidth, window.innerHeight) < 650;
 
     this.quality = 'medium';
+    this.display = { res: 'auto', density: 'auto' };
     this.themeId = 'classicEmerald';
     this.targetTheme = THEMES[this.themeId];
 
@@ -327,10 +328,16 @@ export class Experience {
     });
   }
 
+  setDisplay(display, qualityId = this.quality) {
+    this.display = { ...this.display, ...display };
+    this.setQuality(qualityId);
+  }
+
   setQuality(qualityId) {
     const preset = QUALITY_PRESETS[qualityId] || QUALITY_PRESETS.medium;
     this.quality = preset.id;
-    const scale = this.mobile ? preset.scaleMobile : preset.scaleDesktop;
+    const lite = this.display.density === 'auto' ? this.mobile : this.display.density === 'lite';
+    const scale = lite ? preset.scaleMobile : preset.scaleDesktop;
     const t0 = performance.now();
     const count = this.treeParticles.rebuild(scale, preset.sizeBoost);
     const ms = Math.round(performance.now() - t0);
@@ -825,6 +832,11 @@ export class Experience {
     const phone = this.mobile && Math.max(cssW, cssH) < 1200;
     let dpr = Math.min(window.devicePixelRatio || 1, phone ? Math.min(1.2, preset.maxDpr) : preset.maxDpr);
     let maxDim = phone ? 960 : preset.maxDim;
+    if (this.display.res !== 'auto') {
+      // 用户指定清晰度：不再按设备类型设上限，最多到屏幕原生分辨率
+      dpr = window.devicePixelRatio || 1;
+      maxDim = Number(this.display.res) || Infinity;
+    }
     if (this.gesturePerformanceMode) {
       dpr = Math.min(dpr, phone ? 0.95 : 1.15);
       maxDim = Math.min(maxDim, phone ? 760 : 1280);

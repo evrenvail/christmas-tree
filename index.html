@@ -67,6 +67,7 @@
     <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
     <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
     <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
+    <button id="btn-display" class="tool-btn" type="button" title="清晰度、粒子密度、菜单大小" aria-label="显示设置">显示</button>
     <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
     <div id="status" class="status">正在点亮星河…</div>
   </div>
@@ -172,6 +173,40 @@
       <p class="photo-modal-tip">照片和视频都挂在树上，点一下放大，视频放大后自动播放。拖动缩略图可调整播放顺序。</p>
     </div>
   </div>
+
+  <dialog id="display-dialog" class="tree-share-dialog display-dialog" aria-labelledby="display-title">
+    <div class="photo-modal-header">
+      <strong id="display-title">显示设置</strong>
+      <form method="dialog"><button class="cam-close" aria-label="关闭显示设置">×</button></form>
+    </div>
+    <label>清晰度（渲染长边像素）
+      <select name="res">
+        <option value="auto" selected>自动（跟随画质）</option>
+        <option value="1280">1280</option>
+        <option value="1920">1920</option>
+        <option value="2560">2560</option>
+        <option value="native">屏幕原生</option>
+      </select>
+    </label>
+    <label>粒子密度
+      <select name="density">
+        <option value="auto" selected>自动（按设备）</option>
+        <option value="lite">精简</option>
+        <option value="full">完整</option>
+      </select>
+    </label>
+    <label>菜单大小
+      <select name="uiZoom">
+        <option value="auto" selected>自动</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+        <option value="2.5">250%</option>
+      </select>
+    </label>
+    <p class="photo-modal-tip">卡顿就调低清晰度或粒子密度；设置保存在本机浏览器。</p>
+  </dialog>
 
   <dialog id="tree-share-dialog" class="tree-share-dialog" aria-labelledby="tree-share-title">
     <div class="photo-modal-header">

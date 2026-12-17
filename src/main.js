@@ -3,6 +3,7 @@ import { Experience } from './scene/Experience.js';
 import { HandController } from './interaction/HandController.js';
 import { Slideshow } from './ui/Slideshow.js';
 import { Show } from './ui/Show.js';
+import { setupDisplaySettings } from './ui/DisplaySettings.js';
 import { Arrange } from './ui/Arrange.js';
 import { Controls } from './ui/Controls.js';
 import { setupMobileLandscape } from './ui/MobileLandscape.js';
@@ -165,6 +166,7 @@ async function start() {
     onVideo: (playing) => sound.setMusicDucked(playing),
   });
   const arrange = new Arrange({ experience, controls });
+  setupDisplaySettings(experience);
   const show = new Show({ experience, controls, slideshow, sound, arrange });
   document.getElementById('btn-photo-arrange').addEventListener('click', () => {
     controls.closePhotoModal();
