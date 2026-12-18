@@ -1934,11 +1934,14 @@ body.slideshow-open .intro-poetry {
   .ss-text[data-side="-1"] {
     top: calc(50% + var(--shift, 0vh));
     bottom: auto;
-    width: 29vw;
-    transform: translateY(-50%);
+    /* 照片中心离树 min(23vw, 46vh)（见 PhotoWall 的 0.46 偏移），文字放在另一侧的镜像位置 */
+    --ss-off: min(23vw, 46vh);
+    right: auto;
+    width: min(32vw, 64vh);
+    transform: translate(-50%, -50%);
   }
-  .ss-text[data-side="1"] { left: 4vw; right: auto; }
-  .ss-text[data-side="-1"] { left: auto; right: 4vw; }
+  .ss-text[data-side="1"] { left: calc(50% - var(--ss-off)); }
+  .ss-text[data-side="-1"] { left: calc(50% + var(--ss-off)); }
 }
 
 /* 章节标题悬在说明上方，淡出后不占位置 */
@@ -2319,7 +2322,20 @@ body.show-playing .show-exit {
 }
 /* 「显示设置 → 菜单大小」写入 --dock-zoom，未设置时用上面的自动值 */
 .toolbar,
-.toolbar-restore { zoom: var(--dock-zoom, var(--dock-auto-zoom, 1)); }
+.toolbar-restore,
+.photo-modal-card,
+.tree-share-dialog,
+.arrange,
+.ss,
+.show-exit,
+.ss-chapter,
+.ss-caption { zoom: var(--ui-z); }
+:root { --ui-z: var(--dock-zoom, var(--dock-auto-zoom, 1)); }
+/* zoom 会把视口单位算出的尺寸一起放大，这里除回去，弹窗的最大宽高才仍以屏幕为准 */
+body:not(.landscape-rotated) :is(.toolbar, .photo-modal-card, .tree-share-dialog, .arrange, .ss) {
+  --view-w: calc(1vw / var(--ui-z));
+  --view-h: calc(1vh / var(--ui-z));
+}
 
 .display-dialog label {
   display: flex;
