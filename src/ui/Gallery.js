@@ -3,6 +3,7 @@
 
 const FOLLOW = 0.75;      // 跟手比例
 const SWITCH_AT = 0.3;    // 拖过 30% 切换
+const GLIDE = 600;       // 惯性：按松手速度再滑这么多毫秒的距离
 const FLICK = 0.0012;     // 快速一甩也切换（index / ms）
 const STIFF = 260;        // 弹簧刚度
 const DAMP = 22;          // 阻尼（约 5% 过冲）
@@ -18,13 +19,17 @@ export function dragPos(raw, count) {
   return raw;
 }
 
-/** 松手后该停在哪一张。 */
+/** 松手后该停在哪一张：甩得越快滑得越远（惯性），慢拖则按 30% 阈值只切一张。 */
 export function releaseTarget(from, pos, velocity, count) {
-  const moved = pos - from;
-  let dir = 0;
-  if (Math.abs(velocity) > FLICK) dir = Math.sign(velocity);
-  else if (Math.abs(moved) > SWITCH_AT) dir = Math.sign(moved);
-  return Math.min(count - 1, Math.max(0, from + dir));
+  let target = from;
+  if (Math.abs(velocity) > FLICK) {
+    // 按松手速度往前推算 GLIDE 毫秒的距离，至少切一张
+    const glide = Math.round(pos + velocity * GLIDE);
+    target = velocity > 0 ? Math.max(from + 1, glide) : Math.min(from - 1, glide);
+  } else if (Math.abs(pos - from) > SWITCH_AT) {
+    target = from + Math.sign(pos - from);
+  }
+  return Math.min(count - 1, Math.max(0, target));
 }
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -252,7 +257,9 @@ export class Gallery {
       const dt = Math.min(0.032, (now - last) / 1000);
       last = now;
       const v = this.vel * 1000; // index / s
-      const a = -STIFF * (this.pos - this.target) - DAMP * v;
+      // 远距离滑行用临界阻尼，否则过冲会按距离放大；只在最后一张内保留轻微回弹
+      const damp = Math.abs(this.pos - this.target) > 1 ? 32 : DAMP;
+      const a = -STIFF * (this.pos - this.target) - damp * v;
       const nv = v + a * dt;
       this.pos += nv * dt;
       this.vel = nv / 1000;
